@@ -4,280 +4,50 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Funeral Overlay - Wamonic Pictures</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        
-        html {
-            font-size: clamp(12px, 1.5vw, 16px);
-        }
-        
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #0a0a0a;
-            width: 100vw;
-            height: 100vh;
-            overflow: hidden;
-            color: white;
-        }
-        
-        .font-oswald {
-            font-family: 'Oswald', sans-serif;
-        }
-        
-        .font-playfair {
-            font-family: 'Playfair Display', serif;
-        }
-        
-        /* Gold gradient */
-        .gradient-gold {
-            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 50%, #ffb700 100%);
-        }
-        
-        .text-gold {
-            color: #ffd700;
-        }
-        
-        /* Parallelogram shapes - responsive skew */
-        .parallelogram {
-            transform: skewX(-15deg);
-        }
-        
-        .parallelogram-content {
-            transform: skewX(15deg);
-        }
-        
-        @media (min-width: 768px) {
-            .parallelogram {
-                transform: skewX(-20deg);
-            }
-            .parallelogram-content {
-                transform: skewX(20deg);
-            }
-        }
-        
-        /* Scrolling text animation */
-        @keyframes scroll {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
-        
-        .scrolling-text {
-            animation: scroll 25s linear infinite;
-            white-space: nowrap;
-        }
-        
-        @media (min-width: 1024px) {
-            .scrolling-text {
-                animation-duration: 30s;
-            }
-        }
-        
-        /* Breaking News Style Popup Animation */
-        @keyframes breakingNews {
-            0% { 
-                opacity: 0; 
-                transform: scale(0.3) translateY(30px) rotateX(-90deg);
-                filter: blur(10px);
-            }
-            30% { 
-                opacity: 1; 
-                transform: scale(1.15) translateY(-5px) rotateX(10deg);
-                filter: blur(0px);
-            }
-            50% { 
-                transform: scale(0.95) translateY(0) rotateX(0deg);
-            }
-            70% { 
-                transform: scale(1.03) translateY(-3px) rotateX(3deg);
-            }
-            100% { 
-                opacity: 1; 
-                transform: scale(1) translateY(0) rotateX(0deg);
-            }
-        }
-        
-        @keyframes glowPulse {
-            0%, 100% { 
-                text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 
-                             0 0 20px rgba(255, 215, 0, 0.3);
-            }
-            50% { 
-                text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 
-                             0 0 40px rgba(255, 215, 0, 0.5),
-                             0 0 60px rgba(255, 215, 0, 0.3);
-            }
-        }
-        
-        @keyframes shimmer {
-            0% { background-position: -200% center; }
-            100% { background-position: 200% center; }
-        }
-        
-        .breaking-news-popup {
-            animation: breakingNews 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
-                       glowPulse 3s ease-in-out infinite 1s;
-        }
-        
-        .shimmer-text {
-            background: linear-gradient(90deg, 
-                rgba(255,215,0,0) 0%, 
-                rgba(255,215,0,0.8) 50%, 
-                rgba(255,215,0,0) 100%);
-            background-size: 200% auto;
-            -webkit-background-clip: text;
-            background-clip: text;
-            animation: shimmer 2s linear infinite;
-        }
-        
-        /* 3D Flip Container */
-        .flip-container {
-            perspective: 1000px;
-            width: 100%;
-            height: 100%;
-            position: relative;
-        }
-        
-        .flipper {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .flipper.flipped {
-            transform: rotateX(180deg);
-        }
-        
-        .flip-front, .flip-back {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Oswald', sans-serif;
-            font-weight: 700;
-            font-size: clamp(10px, 2.5vw, 16px);
-            text-transform: uppercase;
-            letter-spacing: clamp(0.05em, 0.5vw, 0.1em);
-            padding: 0 10px;
-        }
-        
-        @media (min-width: 640px) {
-            .flip-front, .flip-back {
-                font-size: clamp(12px, 2vw, 16px);
-            }
-        }
-        
-        .flip-front {
-            color: #000;
-        }
-        
-        .flip-back {
-            color: #000;
-            transform: rotateX(180deg);
-        }
-        
-        /* Flip shadow effect */
-        .flip-front::after, .flip-back::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            height: 50%;
-            background: linear-gradient(to bottom, rgba(0,0,0,0.1), transparent);
-            pointer-events: none;
-        }
-        
-        /* Decorative line animation */
-        @keyframes lineGrow {
-            0% { width: 0; opacity: 0; }
-            100% { width: 100%; opacity: 1; }
-        }
-        
-        .animate-line {
-            animation: lineGrow 1s ease-out forwards;
-        }
-        
-        /* Hide decorative elements on small screens */
-        .hide-mobile {
-            display: none;
-        }
-        
-        @media (min-width: 640px) {
-            .hide-mobile {
-                display: flex;
-            }
-        }
-        
-        /* Responsive adjustments */
-        .responsive-padding {
-            padding-left: clamp(10px, 3vw, 32px);
-            padding-right: clamp(10px, 3vw, 32px);
-        }
-        
-        .responsive-gap {
-            gap: clamp(4px, 2vw, 16px);
-        }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Oswald:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
 </head>
-<body class="relative">
-    
-    <!-- Bottom Overlay Section -->
-    <div class="absolute bottom-0 left-0 right-0 w-full">
+<body>
+
+    <div class="overlay-container">
         
-        <!-- Lower Third Graphic -->
-        <div class="relative flex items-end responsive-padding pb-2 sm:pb-4">
+        <!-- Main Lower Third Graphic -->
+        <div class="lower-third">
             
-            <!-- Left Circle with Photo -->
-            <div class="relative z-30 flex-shrink-0 mr-[-10px] sm:mr-[-15px] mb-1 sm:mb-2"
-                 style="width: clamp(60px, 15vw, 112px); height: clamp(60px, 15vw, 112px);">
-                <div class="absolute inset-0 gradient-gold rounded-full blur-md opacity-50 animate-pulse"></div>
-                <div class="relative w-full h-full rounded-full p-1 sm:p-1.5 gradient-gold shadow-2xl">
-                    <div class="w-full h-full rounded-full overflow-hidden border-2 border-black bg-gray-900">
-                        <img src="https://www.shutterstock.com/image-photo/pencil-sketch-woman-face-beauty-260nw-2612806691.jpg" 
-                             alt="Memorial Photo" 
-                             class="w-full h-full object-cover">
-                    </div>
+            <!-- Photo Circle -->
+            <div class="photo-wrapper">
+                <div class="photo-glow"></div>
+                <div class="photo-frame">
+                    <img src="https://www.shutterstock.com/image-photo/pencil-sketch-woman-face-beauty-260nw-2612806691.jpg" 
+                         alt="Memorial Photo" 
+                         class="memorial-photo">
                 </div>
-                <!-- Decorative ring -->
-                <div class="absolute inset-[-3px] sm:inset-[-5px] rounded-full border border-yellow-500/30 animate-spin" 
-                     style="animation-duration: 10s;"></div>
+                <div class="photo-ring"></div>
             </div>
             
             <!-- Banner Stack -->
-            <div class="flex-1 flex flex-col justify-end mb-1 sm:mb-2 min-w-0">
+            <div class="banner-stack">
                 
-                <!-- Top Gold Bar with 3D Flip -->
-                <div class="parallelogram gradient-gold h-6 sm:h-8 md:h-10 flex items-center justify-center mb-0.5 shadow-lg relative overflow-hidden">
-                    <!-- Shimmer effect -->
-                    <div class="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                         style="animation: shimmer 3s infinite;"></div>
-                    
-                    <div class="parallelogram-content w-full px-2 sm:px-4 md:px-8">
-                        <div class="flip-container" style="height: clamp(24px, 6vw, 40px);">
-                            <div id="flipper" class="flipper">
+                <!-- Top Gold Bar with Flip Animation -->
+                <div class="top-bar parallelogram">
+                    <div class="shimmer"></div>
+                    <div class="parallelogram-content flip-wrapper">
+                        <div class="flip-container">
+                            <div class="flipper" id="flipper">
                                 <div class="flip-front">
-                                    <span class="flex items-center gap-1 sm:gap-2 whitespace-nowrap">
-                                        <span class="text-yellow-900 text-xs sm:text-base">✦</span>
-                                        <span class="truncate">Forever in Our Hearts</span>
-                                        <span class="text-yellow-900 text-xs sm:text-base">✦</span>
+                                    <span class="flip-text">
+                                        <span class="star">✦</span>
+                                        Forever in Our Hearts
+                                        <span class="star">✦</span>
                                     </span>
                                 </div>
                                 <div class="flip-back">
-                                    <span class="flex items-center gap-1 sm:gap-2 whitespace-nowrap">
-                                        <span class="text-yellow-900 text-xs sm:text-base">✦</span>
-                                        <span class="truncate">Celebrating a Life Well Lived</span>
-                                        <span class="text-yellow-900 text-xs sm:text-base">✦</span>
+                                    <span class="flip-text">
+                                        <span class="star">✦</span>
+                                        Celebrating a Life Well Lived
+                                        <span class="star">✦</span>
                                     </span>
                                 </div>
                             </div>
@@ -285,128 +55,109 @@
                     </div>
                 </div>
                 
-                <!-- Main Black Bar with Breaking News Popup -->
-                <div class="parallelogram bg-gray-900 h-10 sm:h-12 md:h-16 flex items-center pl-8 sm:pl-12 md:pl-16 pr-4 sm:pr-8 shadow-2xl border-l-2 sm:border-l-4 border-yellow-500 relative overflow-visible">
-                    <!-- Animated background line -->
-                    <div class="absolute bottom-0 left-0 h-px bg-gradient-to-r from-yellow-500 via-yellow-300 to-yellow-500 animate-line"></div>
+                <!-- Main Title Bar -->
+                <div class="main-bar parallelogram">
+                    <div class="bar-line"></div>
                     
-                    <div class="parallelogram-content flex items-center justify-between w-full relative min-w-0">
-                        <!-- Main Title with Breaking News Animation -->
-                        <div class="relative min-w-0 flex-1 mr-2 sm:mr-4">
-                            <h1 id="mainTitle" class="font-oswald font-bold text-white tracking-wider breaking-news-popup truncate"
-                                style="font-size: clamp(14px, 4vw, 36px);">
-                                IN LOVING MEMORY
-                            </h1>
-                            <!-- Decorative underline -->
-                            <div class="absolute -bottom-0.5 sm:-bottom-1 left-0 h-0.5 bg-gradient-to-r from-yellow-500 to-transparent w-full animate-line" 
-                                 style="animation-delay: 0.5s;"></div>
+                    <div class="parallelogram-content bar-content">
+                        <div class="title-wrapper">
+                            <h1 class="main-title" id="mainTitle">IN LOVING MEMORY</h1>
+                            <div class="title-underline"></div>
                         </div>
                         
-                        <!-- Dates with styling - hidden on very small screens -->
-                        <div class="hidden sm:flex items-center gap-2 sm:gap-4 text-gold font-oswald flex-shrink-0">
-                            <span class="font-bold drop-shadow-lg" style="font-size: clamp(14px, 2.5vw, 24px);">1950</span>
-                            <div class="w-6 sm:w-12 h-px bg-gradient-to-r from-transparent via-white to-transparent"></div>
-                            <span class="font-bold drop-shadow-lg" style="font-size: clamp(14px, 2.5vw, 24px);">2026</span>
+                        <div class="dates">
+                            <span class="year">1950</span>
+                            <div class="date-divider"></div>
+                            <span class="year">2026</span>
                         </div>
                     </div>
                     
-                    <!-- Side glow effect -->
-                    <div class="absolute right-0 top-0 bottom-0 w-0.5 sm:w-1 bg-gradient-to-b from-transparent via-yellow-500 to-transparent opacity-50"></div>
+                    <div class="side-glow"></div>
                 </div>
                 
                 <!-- Bottom Accent -->
-                <div class="parallelogram bg-black h-1 sm:h-2 w-2/3 mt-0.5 opacity-80 flex items-center justify-end pr-2 sm:pr-4">
-                    <div class="h-px w-12 sm:w-24 bg-gradient-to-r from-transparent to-yellow-500/50"></div>
+                <div class="bottom-accent parallelogram">
+                    <div class="accent-line"></div>
                 </div>
             </div>
             
-            <!-- Right Side Text - hidden on small screens, shown on md+ -->
-            <div class="hidden md:block ml-4 mb-4 text-right flex-shrink-0">
-                <div class="parallelogram gradient-gold px-4 lg:px-6 py-2 lg:py-3 shadow-2xl transform hover:scale-105 transition-transform duration-300">
-                    <div class="parallelogram-content">
-                        <p class="font-playfair italic text-black font-bold text-xs lg:text-sm leading-tight">
-                            Celebrating the Life of
-                        </p>
-                        <p class="font-oswald not-italic text-base lg:text-xl text-black mt-1 tracking-wide border-b-2 border-black/20 pb-1">
-                            Betty Gaines
-                        </p>
-                    </div>
+            <!-- Right Side Info (Desktop) -->
+            <div class="side-panel parallelogram">
+                <div class="parallelogram-content side-content">
+                    <p class="side-label">Celebrating the Life of</p>
+                    <p class="side-name">Betty Gaines</p>
                 </div>
             </div>
         </div>
         
-        <!-- Mobile-only dates display -->
-        <div class="sm:hidden flex items-center justify-center gap-4 pb-2 text-gold font-oswald">
-            <span class="text-lg font-bold">1950</span>
-            <div class="w-8 h-px bg-gradient-to-r from-transparent via-white to-transparent"></div>
-            <span class="text-lg font-bold">2026</span>
+        <!-- Mobile Dates -->
+        <div class="mobile-dates">
+            <span>1950</span>
+            <div class="mobile-divider"></div>
+            <span>2026</span>
         </div>
         
-        <!-- Mobile-only name display -->
-        <div class="md:hidden text-center pb-2">
-            <p class="font-playfair italic text-gold text-xs">Celebrating the Life of</p>
-            <p class="font-oswald text-white text-sm font-bold">Betty Gaines</p>
+        <!-- Mobile Name -->
+        <div class="mobile-name">
+            <p class="mobile-label">Celebrating the Life of</p>
+            <p class="mobile-fullname">Betty Gaines</p>
         </div>
         
         <!-- Scrolling Ticker -->
-        <div class="bg-black/95 border-t-2 border-gold h-8 sm:h-10 md:h-12 flex items-center overflow-hidden relative">
-            <!-- Fade edges -->
-            <div class="absolute left-0 top-0 bottom-0 w-8 sm:w-16 md:w-32 bg-gradient-to-r from-black to-transparent z-10"></div>
-            <div class="absolute right-0 top-0 bottom-0 w-8 sm:w-16 md:w-32 bg-gradient-to-l from-black to-transparent z-10"></div>
+        <div class="ticker">
+            <div class="fade-left"></div>
+            <div class="fade-right"></div>
             
-            <div class="flex">
-                <div class="scrolling-text font-oswald text-gold text-xs sm:text-sm md:text-base tracking-wide px-2 sm:px-4 flex items-center">
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+            <div class="ticker-content">
+                <div class="ticker-text">
+                    <span class="diamond">◆</span>
                     Betty passed peacefully from this life the morning of July 16th after a gradual decline in health
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     She was surrounded and supported by her loving family and caregivers during the last days of her life
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     Survived by four children (and spouses): Adele Westly (Mike), Michael (Noreen), David (Carcie) and Paul (Sue) Gaines
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     Daughter-in-law Louise Gaines and extended family
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     A memorial service will be held on Thursday, July 30th at 11:00am at Pleasant Hills Memorial Park
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     1700 Pleasant Hills Road, Sebastopol, CA 95472
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                 </div>
-                <div class="scrolling-text font-oswald text-gold text-xs sm:text-sm md:text-base tracking-wide px-2 sm:px-4 flex items-center" aria-hidden="true">
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                <!-- Duplicate for seamless loop -->
+                <div class="ticker-text" aria-hidden="true">
+                    <span class="diamond">◆</span>
                     Betty passed peacefully from this life the morning of July 16th after a gradual decline in health
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     She was surrounded and supported by her loving family and caregivers during the last days of her life
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     Survived by four children (and spouses): Adele Westly (Mike), Michael (Noreen), David (Carcie) and Paul (Sue) Gaines
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     Daughter-in-law Louise Gaines and extended family
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     A memorial service will be held on Thursday, July 30th at 11:00am at Pleasant Hills Memorial Park
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                     1700 Pleasant Hills Road, Sebastopol, CA 95472
-                    <span class="mx-2 sm:mx-4 text-yellow-600">◆</span>
+                    <span class="diamond">◆</span>
                 </div>
             </div>
         </div>
     </div>
-    
+
     <script>
-        window.addEventListener("load", () => {
-            // 3D Flip animation for top bar
-            const flipper = document.getElementById("flipper");
-            
-            setInterval(() => {
-                flipper.classList.toggle("flipped");
-            }, 4000);
-            
-            // Re-trigger breaking news animation periodically
-            const mainTitle = document.getElementById("mainTitle");
-            
-            setInterval(() => {
-                mainTitle.classList.remove("breaking-news-popup");
-                void mainTitle.offsetWidth; // Trigger reflow
-                mainTitle.classList.add("breaking-news-popup");
-            }, 10000); // Every 10 seconds replay the popup animation
-        });
+        // 3D Flip rotation for top bar
+        const flipper = document.getElementById('flipper');
+        setInterval(() => {
+            flipper.classList.toggle('flipped');
+        }, 4000);
+
+        // Replay breaking news animation periodically
+        const mainTitle = document.getElementById('mainTitle');
+        setInterval(() => {
+            mainTitle.classList.remove('breaking-news-popup');
+            void mainTitle.offsetWidth; // Trigger reflow
+            mainTitle.classList.add('breaking-news-popup');
+        }, 10000);
     </script>
 </body>
 </html>

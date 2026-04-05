@@ -1,0 +1,581 @@
+/* Base Reset & Variables */
+:root {
+    --gold-primary: #ffd700;
+    --gold-dark: #ff8c00;
+    --gold-light: #ffb700;
+    --black-bg: #0a0a0a;
+    --black-panel: #111;
+    --text-gold: #ffd700;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    font-size: clamp(12px, 1.5vw, 16px);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--black-bg);
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    color: white;
+}
+
+/* Typography */
+.font-oswald {
+    font-family: 'Oswald', sans-serif;
+}
+
+.font-playfair {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Layout */
+.overlay-container {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+}
+
+.lower-third {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 clamp(10px, 3vw, 32px);
+    padding-bottom: 0.5rem;
+}
+
+@media (min-width: 640px) {
+    .lower-third {
+        padding-bottom: 1rem;
+    }
+}
+
+/* Parallelogram Shapes */
+.parallelogram {
+    transform: skewX(-15deg);
+}
+
+.parallelogram-content {
+    transform: skewX(15deg);
+}
+
+@media (min-width: 768px) {
+    .parallelogram {
+        transform: skewX(-20deg);
+    }
+    .parallelogram-content {
+        transform: skewX(20deg);
+    }
+}
+
+/* Photo Section */
+.photo-wrapper {
+    position: relative;
+    z-index: 30;
+    flex-shrink: 0;
+    margin-right: -10px;
+    margin-bottom: 0.5rem;
+    width: clamp(60px, 15vw, 112px);
+    height: clamp(60px, 15vw, 112px);
+}
+
+@media (min-width: 640px) {
+    .photo-wrapper {
+        margin-right: -15px;
+        margin-bottom: 0.5rem;
+    }
+}
+
+.photo-glow {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    border-radius: 50%;
+    filter: blur(12px);
+    opacity: 0.5;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.photo-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    padding: 4px;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+@media (min-width: 640px) {
+    .photo-frame {
+        padding: 6px;
+    }
+}
+
+.memorial-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid black;
+    background: #111;
+}
+
+.photo-ring {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid rgba(234, 179, 8, 0.3);
+    animation: spin 10s linear infinite;
+}
+
+@media (min-width: 640px) {
+    .photo-ring {
+        inset: -5px;
+    }
+}
+
+/* Banner Stack */
+.banner-stack {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    margin-bottom: 0.5rem;
+    min-width: 0;
+}
+
+/* Top Gold Bar */
+.top-bar {
+    background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 50%, var(--gold-light) 100%);
+    height: clamp(24px, 6vw, 40px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 2px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.shimmer {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, transparent 0%, rgba(255,255,255,0.3) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s infinite;
+}
+
+.flip-wrapper {
+    width: 100%;
+    padding: 0 clamp(8px, 2vw, 32px);
+}
+
+/* 3D Flip Container */
+.flip-container {
+    perspective: 1000px;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.flipper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.flipper.flipped {
+    transform: rotateX(180deg);
+}
+
+.flip-front,
+.flip-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    font-size: clamp(10px, 2.5vw, 16px);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: black;
+}
+
+.flip-front::after,
+.flip-back::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1), transparent);
+    pointer-events: none;
+}
+
+.flip-back {
+    transform: rotateX(180deg);
+}
+
+.flip-text {
+    display: flex;
+    align-items: center;
+    gap: clamp(4px, 1vw, 8px);
+    white-space: nowrap;
+}
+
+.star {
+    color: #713f12;
+    font-size: clamp(10px, 1.2vw, 16px);
+}
+
+/* Main Black Bar */
+.main-bar {
+    background: #111827;
+    height: clamp(40px, 10vw, 64px);
+    display: flex;
+    align-items: center;
+    padding-left: clamp(32px, 8vw, 64px);
+    padding-right: clamp(16px, 4vw, 32px);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    border-left: 4px solid var(--gold-primary);
+    position: relative;
+    overflow: visible;
+}
+
+.bar-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold-primary), var(--gold-light), var(--gold-primary));
+    animation: lineGrow 1s ease-out forwards;
+}
+
+.bar-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-width: 0;
+}
+
+.title-wrapper {
+    position: relative;
+    min-width: 0;
+    flex: 1;
+    margin-right: clamp(8px, 2vw, 16px);
+}
+
+.main-title {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.05em;
+    font-size: clamp(16px, 4vw, 36px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: breakingNews 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
+               glowPulse 3s ease-in-out infinite 1s;
+}
+
+.title-underline {
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(to right, var(--gold-primary), transparent);
+    animation: lineGrow 1s ease-out 0.5s forwards;
+    transform-origin: left;
+}
+
+.dates {
+    display: none;
+    align-items: center;
+    gap: clamp(8px, 2vw, 16px);
+    color: var(--text-gold);
+    font-family: 'Oswald', sans-serif;
+    flex-shrink: 0;
+}
+
+@media (min-width: 640px) {
+    .dates {
+        display: flex;
+    }
+}
+
+.year {
+    font-weight: 700;
+    font-size: clamp(14px, 2.5vw, 24px);
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.date-divider {
+    width: clamp(24px, 4vw, 48px);
+    height: 1px;
+    background: linear-gradient(to right, transparent, white, transparent);
+}
+
+.side-glow {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: linear-gradient(to bottom, transparent, var(--gold-primary), transparent);
+    opacity: 0.5;
+}
+
+/* Bottom Accent */
+.bottom-accent {
+    background: black;
+    height: clamp(4px, 1vw, 8px);
+    width: 66%;
+    margin-top: 2px;
+    opacity: 0.8;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: clamp(8px, 2vw, 16px);
+}
+
+.accent-line {
+    height: 1px;
+    width: clamp(48px, 8vw, 96px);
+    background: linear-gradient(to right, transparent, rgba(234, 179, 8, 0.5));
+}
+
+/* Side Panel (Desktop Only) */
+.side-panel {
+    display: none;
+    background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+    margin-left: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    transition: transform 0.3s ease;
+}
+
+@media (min-width: 768px) {
+    .side-panel {
+        display: block;
+    }
+}
+
+.side-panel:hover {
+    transform: scale(1.05);
+}
+
+.side-content {
+    padding: 0.5rem 1.5rem;
+}
+
+.side-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: black;
+    font-weight: 700;
+    font-size: clamp(10px, 1vw, 14px);
+    line-height: 1.2;
+}
+
+.side-name {
+    font-family: 'Oswald', sans-serif;
+    color: black;
+    font-size: clamp(14px, 1.5vw, 20px);
+    margin-top: 0.25rem;
+    letter-spacing: 0.05em;
+    border-bottom: 2px solid rgba(0,0,0,0.2);
+    padding-bottom: 0.25rem;
+}
+
+/* Mobile Extras */
+.mobile-dates {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding-bottom: 0.5rem;
+    color: var(--text-gold);
+    font-family: 'Oswald', sans-serif;
+}
+
+@media (min-width: 640px) {
+    .mobile-dates {
+        display: none;
+    }
+}
+
+.mobile-dates span {
+    font-size: 1.125rem;
+    font-weight: 700;
+}
+
+.mobile-divider {
+    width: 2rem;
+    height: 1px;
+    background: linear-gradient(to right, transparent, white, transparent);
+}
+
+.mobile-name {
+    text-align: center;
+    padding-bottom: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .mobile-name {
+        display: none;
+    }
+}
+
+.mobile-label {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--text-gold);
+    font-size: 0.75rem;
+}
+
+.mobile-fullname {
+    font-family: 'Oswald', sans-serif;
+    color: white;
+    font-size: 0.875rem;
+    font-weight: 700;
+    margin-top: 0.25rem;
+}
+
+/* Scrolling Ticker */
+.ticker {
+    background: rgba(0, 0, 0, 0.95);
+    border-top: 2px solid var(--gold-primary);
+    height: clamp(32px, 8vw, 48px);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.fade-left,
+.fade-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(32px, 8vw, 128px);
+    z-index: 10;
+    pointer-events: none;
+}
+
+.fade-left {
+    left: 0;
+    background: linear-gradient(to right, black, transparent);
+}
+
+.fade-right {
+    right: 0;
+    background: linear-gradient(to left, black, transparent);
+}
+
+.ticker-content {
+    display: flex;
+    animation: scroll 30s linear infinite;
+}
+
+.ticker-text {
+    font-family: 'Oswald', sans-serif;
+    color: var(--text-gold);
+    font-size: clamp(10px, 2vw, 16px);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    padding: 0 clamp(8px, 2vw, 16px);
+}
+
+.diamond {
+    color: #ca8a04;
+    margin: 0 clamp(8px, 2vw, 16px);
+}
+
+/* Animations */
+@keyframes pulse {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes lineGrow {
+    0% { width: 0; opacity: 0; }
+    100% { width: 100%; opacity: 1; }
+}
+
+@keyframes breakingNews {
+    0% { 
+        opacity: 0; 
+        transform: scale(0.3) translateY(30px) rotateX(-90deg);
+        filter: blur(10px);
+    }
+    30% { 
+        opacity: 1; 
+        transform: scale(1.15) translateY(-5px) rotateX(10deg);
+        filter: blur(0px);
+    }
+    50% { 
+        transform: scale(0.95) translateY(0) rotateX(0deg);
+    }
+    70% { 
+        transform: scale(1.03) translateY(-3px) rotateX(3deg);
+    }
+    100% { 
+        opacity: 1; 
+        transform: scale(1) translateY(0) rotateX(0deg);
+    }
+}
+
+@keyframes glowPulse {
+    0%, 100% { 
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5), 
+                     0 0 20px rgba(255, 215, 0, 0.3);
+    }
+    50% { 
+        text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 
+                     0 0 40px rgba(255, 215, 0, 0.5),
+                     0 0 60px rgba(255, 215, 0, 0.3);
+    }
+}
+
+/* Utility */
+.breaking-news-popup {
+    animation: breakingNews 1s cubic-bezier(0.68, -0.55, 0.265, 1.55) forwards,
+               glowPulse 3s ease-in-out infinite 1s;
+}
